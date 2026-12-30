@@ -1,0 +1,45 @@
+<h2>Student Profile</h2>
+<!-- Interpolation -->
+<p>Name: {{ selected.name | uppercase }} ({{ selected.department | lowercase }})</p>
+<p>Marks: {{ selected.marks | number: '1.1-1' }}</p>
+<p>Fee: {{ fee | currency: 'INR' }} | Date: {{ today | date: 'dd-MM-yyyy' }}</p>
+
+<!-- Two-way binding and property binding -->
+<input [(ngModel)]="selected.name" [disabled]="!editable" />
+<!-- Event binding -->
+<button (click)="editable = !editable">Lock / unlock name</button>
+<p>{{ message }}</p>
+
+<h2>Student List</h2>
+<select [(ngModel)]="filter">
+  <option>All</option>
+  <option>CSE</option>
+  <option>ECE</option>
+  <option>MECH</option>
+</select>
+
+<!-- New control flow: @for, @if, @switch -->
+<ul>
+  @for (s of filtered; track $index) {
+    <li [ngClass]="{ topper: s.marks >= 75 }" [ngStyle]="{ color: s.marks >= 50 ? 'green' : 'red' }">
+      {{ s.name }} - {{ s.department }} - {{ s.marks }}
+      @if (s.marks >= 75) { <b>Distinction</b> }
+      @switch (s.department) {
+        @case ('CSE') { <i>Computer Science</i> }
+        @case ('ECE') { <i>Electronics</i> }
+        @default { <i>Other</i> }
+      }
+      <button (click)="select(s)">View</button>
+    </li>
+  } @empty {
+    <li>No students in this department</li>
+  }
+</ul>
+
+<!-- Traditional directives -->
+<p *ngIf="filtered.length > 0">Count: {{ filtered.length }}</p>
+<div *ngFor="let s of filtered">{{ s.name }}</div>
+<div [ngSwitch]="filter">
+  <p *ngSwitchCase="'All'">Showing every department</p>
+  <p *ngSwitchDefault>Showing {{ filter }} only</p>
+</div>

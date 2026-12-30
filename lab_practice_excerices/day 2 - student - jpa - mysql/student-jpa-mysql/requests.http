@@ -1,0 +1,18 @@
+# Use these in Postman, or with the VS Code "REST Client" extension
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName":"Asha","department":"CSE","email":"asha@example.com","marks":85}
+
+###
+GET http://localhost:8080/students
+###
+GET http://localhost:8080/students/1
+###
+GET http://localhost:8080/students/department/CSE
+###
+GET http://localhost:8080/students/name/Asha
+###
+GET http://localhost:8080/students/marks/50
+###
+DELETE http://localhost:8080/students/1

@@ -1,0 +1,68 @@
+### 1. Add Ravi (one-to-one address)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Ravi", "email": "ravi@example.com", "marks": 70, "address": {"street": "MG Road", "city": "Pune"}}
+
+### 2. Add Asha (one-to-one address)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Asha", "email": "asha@example.com", "marks": 85, "address": {"street": "MG Road", "city": "Hyderabad"}}
+
+### 3. Add Kiran (one-to-one address)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Kiran", "email": "kiran@example.com", "marks": 92, "address": {"street": "MG Road", "city": "Hyderabad"}}
+
+### 4. Add department
+POST http://localhost:8080/departments
+Content-Type: application/json
+
+{"name": "CSE"}
+
+### 5. Put student 1 in CSE
+PUT http://localhost:8080/students/1/department/1
+
+### 5. Put student 2 in CSE
+PUT http://localhost:8080/students/2/department/1
+
+### 5. Put student 3 in CSE
+PUT http://localhost:8080/students/3/department/1
+
+### 6. Add course
+POST http://localhost:8080/courses
+Content-Type: application/json
+
+{"title": "Java"}
+
+### 7. Enroll student 1
+POST http://localhost:8080/students/1/courses/1
+
+### 7. Enroll student 2
+POST http://localhost:8080/students/2/courses/1
+
+### 8. Page 1, sorted by name
+GET http://localhost:8080/students/page?page=0&size=2&sortBy=studentName
+
+### 9. Page 2
+GET http://localhost:8080/students/page?page=1&size=2&sortBy=studentName
+
+### 10. Sorted by marks
+GET http://localhost:8080/students/page?size=5&sortBy=marks&dir=desc
+
+### 11. By department
+GET http://localhost:8080/students/department/CSE
+
+### 12. One-to-many
+GET http://localhost:8080/departments/1/students
+
+### 13. JPQL toppers
+GET http://localhost:8080/students/toppers
+
+### 14. JPQL by city
+GET http://localhost:8080/students/by-city?city=Hyderabad
+
+### 15. JPQL by course
+GET http://localhost:8080/students/by-course?title=Java

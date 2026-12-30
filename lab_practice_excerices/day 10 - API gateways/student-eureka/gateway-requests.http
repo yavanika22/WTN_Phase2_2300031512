@@ -1,0 +1,17 @@
+### 1. Add student through the Gateway
+POST http://localhost:8080/api/students
+Content-Type: application/json
+
+{"name": "Ravi", "email": "ravi@example.com", "departmentId": 1}
+
+### 2. List students through the Gateway
+GET http://localhost:8080/api/students
+
+### 3. List courses through the Gateway
+GET http://localhost:8080/api/courses
+
+### 4. List marks through the Gateway
+GET http://localhost:8080/api/marks
+
+### 5. Compare: direct access (same data as request 2)
+GET http://localhost:8081/students

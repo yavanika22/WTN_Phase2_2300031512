@@ -1,0 +1,35 @@
+### 1. Valid student (200)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Asha", "department": "CSE", "email": "asha@example.com", "marks": 85}
+
+### 2. DuplicateStudentException (409)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Asha", "department": "CSE", "email": "asha@example.com", "marks": 85}
+
+### 3. StudentNotFoundException (404)
+GET http://localhost:8080/students/999
+
+### 4. InvalidMarksException (400)
+PATCH http://localhost:8080/students/1/marks?value=150
+
+### 5. Empty name (400)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "", "department": "CSE", "email": "b@example.com", "marks": 85}
+
+### 6. Invalid email (400)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Asha", "department": "CSE", "email": "wrong", "marks": 85}
+
+### 7. Marks above 100 (400)
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{"studentName": "Asha", "department": "CSE", "email": "c@example.com", "marks": 120}

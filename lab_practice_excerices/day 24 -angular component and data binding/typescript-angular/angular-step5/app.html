@@ -1,0 +1,15 @@
+<mat-toolbar>
+  <button mat-button (click)="menu.toggle()">Menu</button>
+  Student Management
+</mat-toolbar>
+<mat-sidenav-container style="min-height: 85vh">
+  <mat-sidenav #menu mode="side" opened>
+    <a mat-button routerLink="/dashboard">Dashboard</a><br />
+    <a mat-button routerLink="/students">Students</a><br />
+    <a mat-button routerLink="/add-student">Add Student</a><br />
+    <a mat-button routerLink="/reactive-form">Reactive Form</a>
+  </mat-sidenav>
+  <mat-sidenav-content style="padding: 16px">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

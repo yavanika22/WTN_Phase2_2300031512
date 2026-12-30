@@ -1,0 +1,5 @@
+### Call Course Service
+GET http://localhost:8081/students/available-courses
+
+### Circuit state
+GET http://localhost:8081/students/circuit-state

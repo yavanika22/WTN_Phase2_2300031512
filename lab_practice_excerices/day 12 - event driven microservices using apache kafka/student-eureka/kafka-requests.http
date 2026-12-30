@@ -1,0 +1,5 @@
+### Register a student (change the email each time)
+POST http://localhost:8081/students
+Content-Type: application/json
+
+{"name": "Kiran", "email": "kiran.kafka@example.com", "departmentId": 1}

@@ -1,0 +1,186 @@
+{
+ "info": {
+  "name": "Monolith and Microservices",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "1 Monolith",
+   "item": [
+    {
+     "name": "Add Department",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8080/departments",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"CSE\"}"
+      }
+     }
+    },
+    {
+     "name": "List departments",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8080/departments"
+     }
+    },
+    {
+     "name": "Add Student",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8080/students",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"Asha\", \"email\": \"asha@example.com\", \"departmentId\": 1}"
+      }
+     }
+    },
+    {
+     "name": "List students",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8080/students"
+     }
+    },
+    {
+     "name": "Add Course",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8080/courses",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"title\": \"Java\", \"departmentId\": 1}"
+      }
+     }
+    },
+    {
+     "name": "List courses",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8080/courses"
+     }
+    },
+    {
+     "name": "Add Marks",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8080/marks",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"studentId\": 1, \"courseId\": 1, \"score\": 85}"
+      }
+     }
+    },
+    {
+     "name": "List marks",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8080/marks"
+     }
+    }
+   ]
+  },
+  {
+   "name": "2 Microservices",
+   "item": [
+    {
+     "name": "Add Student",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8081/students",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"name\": \"Asha\", \"email\": \"asha@example.com\", \"departmentId\": 1}"
+      }
+     }
+    },
+    {
+     "name": "List students",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8081/students"
+     }
+    },
+    {
+     "name": "Add Course",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8082/courses",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"title\": \"Java\", \"departmentId\": 1}"
+      }
+     }
+    },
+    {
+     "name": "List courses",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8082/courses"
+     }
+    },
+    {
+     "name": "Add Marks",
+     "request": {
+      "method": "POST",
+      "url": "http://localhost:8083/marks",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\"studentId\": 1, \"courseId\": 1, \"score\": 85}"
+      }
+     }
+    },
+    {
+     "name": "List marks",
+     "request": {
+      "method": "GET",
+      "url": "http://localhost:8083/marks"
+     }
+    }
+   ]
+  }
+ ]
+}

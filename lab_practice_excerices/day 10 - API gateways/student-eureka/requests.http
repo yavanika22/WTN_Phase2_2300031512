@@ -1,0 +1,20 @@
+### 1. Add student
+POST http://localhost:8081/students
+Content-Type: application/json
+
+{"name": "Asha", "email": "asha@example.com", "departmentId": 4}
+
+### 2. Add course
+POST http://localhost:8082/courses
+Content-Type: application/json
+
+{"title": "Java", "departmentId": 1}
+
+### 3. Add marks: replace the two ids with the ones returned above
+POST http://localhost:8083/marks
+Content-Type: application/json
+
+{"studentId": 1, "courseId": 1, "score": 85}
+
+### 4. Feign call: replace the last 1 before /details with the marks id from 3
+GET http://localhost:8083/marks/1/details
